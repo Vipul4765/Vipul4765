@@ -1,18 +1,20 @@
 # ![Vipul Kumar · Backend engineer · Market data and trading systems](assets/profile-banner.png)
 
-I build and run **Algoverve’s live options execution engine** and the streaming gateways that carry trading updates to the browser. My trading systems work spans **NSE, BSE, MCX, and Delta Exchange India**.
+I’m a backend engineer. At **AlgoVerve**, I built the live options execution engine and two generations of the streaming gateway. My work spans **NSE, BSE, MCX, and Delta Exchange India**.
 
-[Live execution](#live-trading-systems) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
+[AlgoVerve](#algoverve) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
 
-## Live trading systems
+<a name="live-trading-systems"></a>
 
-![Markets I work with include NSE index options, BSE SENSEX, MCX commodities, and Delta crypto perpetuals. The live order lifecycle runs from contract selection through broker orders and fills to position updates.](assets/projects/trading.png)
+## AlgoVerve
 
-**From strategy to broker order.** I built the engine that schedules multi-leg options strategies, selects contracts, sends orders to the broker, and watches open positions against their exit rules. An order acknowledgement and a fill are different events. If a broker response is ambiguous, my reconciliation work checks the broker’s order book before deciding what the engine can safely do next.
+[![AlgoVerve live execution and streaming across NSE, BSE, MCX, and Delta Exchange India](assets/projects/trading.png)](https://algoverve.com/)
 
-**When the connection drops.** A trader’s browser can go offline while an order is filling. I built two generations of the streaming gateway. On reconnect, it replays missed updates and filters duplicates so the trader can see what happened while the screen was disconnected.
+**Live order execution.** When a multi-leg strategy triggers, my engine selects the contracts, sends orders through the broker, and tracks each leg against its exit rules. If the broker accepts an order but its reply goes missing, reconciliation checks the broker’s order book before the engine decides whether to retry.
 
-**Across exchanges.** My work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, commodity contracts such as gold and crude oil on MCX, and BTC and ETH perpetuals on Delta Exchange India. A lot, a price tick, and a trading session mean different things across these markets. My backend work includes contract selection, exchange calendars, and instrument-specific margin calculations. [Explore Algoverve](https://algoverve.com/)
+**Streaming through a disconnect.** An order can fill while a trader’s browser is offline. I built the gateway that replays missed updates on reconnect and filters duplicates, so the trader can see the position that filled while they were away.
+
+**Four markets.** My exchange work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, gold and crude oil on MCX, and BTC and ETH perpetuals on Delta Exchange India. Contract selection, session timing, and margin calculations account for the instrument being traded. [Visit AlgoVerve](https://algoverve.com/)
 
 **Research and paper trading.** I built **HyperEdge** to replay historical Indian index-options sessions. If I correct a day of price data, its versioned cache forces a fresh backtest. **Nova’s paper engine** lets me inspect simulated fills, risk checks, and profit-and-loss snapshots.
 
