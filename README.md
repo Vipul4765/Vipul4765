@@ -1,22 +1,30 @@
 # ![Vipul Kumar · Backend engineer · Market data and trading systems](assets/profile-banner.png)
 
-I build Python systems for the Indian stock market. My work starts with exchange data and follows it through candlestick detection, options backtesting, and order execution. One question I like working on is whether I can replay a trading day and explain exactly why a result changed.
+I build Python systems for the Indian stock market. Most of my projects start with the same question. **If I replay yesterday’s session, can I explain every price, fill, and decision?**
 
-## Selected projects
+[Trading systems](#from-market-tick-to-trade-replay) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
 
-**HyperEdge · Options backtesting**
+## From market tick to trade replay
 
-I built a simulator for intraday strategies on Indian index options. It replays historical sessions from memory-mapped price data. Each cached result carries the data, model, and engine versions, so I can trace a change in a backtest to the inputs that produced it.
+![Four parts of my trading work: quotes from broker feeds, one-minute candles, simulated fills, and a replay of strategy history.](assets/projects/trading.png)
 
-**OilTrace AI · Satellite imagery and vessel tracking**
+The **Unified Market Data Gateway** gives me one way to request quotes across three brokers. **Market Ingest** turns ticks into minute candles. With **Nova** I can study simulated fills and risk checks, and with **Trade Events** I can open a trading day and inspect a strategy’s history.
 
-A dark patch in a radar image can be a clue to an oil slick. I built a tool that flags candidates in Sentinel-1 imagery, estimates where each patch may have drifted from, and ranks nearby vessel tracks for someone to investigate.
+For historical experiments, I built **HyperEdge**. Say I rerun an options strategy after correcting a day of price data. The old result is still in the cache. HyperEdge includes the dataset, model, and engine versions in every cache key, so the corrected data gets a fresh run.
 
-**AI Chess Arena · Model evaluation through play**
+## OilTrace AI and Chess Arena
 
-I wanted to watch two models face the same clock and see why each chose a move. The arena pairs opponents, records their moves and commentary, and lets spectators replay a match from the opening position.
+<p>
+  <img src="assets/projects/oiltrace.png" width="390" alt="Vessel-position reports off Louisiana on December 31, 2024. Dense tracks follow the coast and converge at ports.">
+  <img src="assets/projects/arena.png" width="390" alt="A saved Chess Arena game after White played 32. Qxe7 checkmate.">
+</p>
 
-### More systems I’ve built
+**OilTrace AI.** This map plots a day of archived ship-position reports off Louisiana. Gold marks the areas with the most reports. When a Sentinel-1 radar scene shows a possible slick, OilTrace estimates where it drifted from and ranks vessel tracks for investigation. The image shows the traffic data used for that comparison.
+
+**AI Chess Arena.** In one saved game, White’s queen traveled from g7 to e7 and delivered mate on move 32. The arena stores the board position and the model’s commentary at each move, so I can rewind to the position before the capture and see what each side played.
+
+<details>
+<summary><strong>Browse 12 trading, backend, and video projects</strong></summary>
 
 | Project | What it does |
 | --- | --- |
@@ -33,7 +41,9 @@ I wanted to watch two models face the same clock and see why each chose a move. 
 | **Blender video pipeline** | Renders a scene as an image sequence, syncs it with a soundtrack, and exports a preview or an editing master. |
 | **Cave-diving video generator** | Combines scripted narration, generated scenery, and timed audio into a vertical film about the Bushman’s Hole dive. |
 
-I’m happy to walk through any of these projects, from a backtest replay to the way a chess match is scored. [Message me on LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/)
+</details>
+
+If you’d like a walkthrough of a local project, [message me on LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/).
 
 ## Explore the code
 
