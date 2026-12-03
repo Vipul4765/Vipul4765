@@ -16,4 +16,28 @@ I build Python systems for the Indian stock market. My work starts with exchange
 | [CandleSage](https://github.com/Vipul4765/CandleSage) | Follow a daily NSE price file from raw equity records to pattern flags you can search in PostgreSQL. |
 | [LensOfFinance AI](https://github.com/Vipul4765/LensOfFinance-AI) | Look up a company’s fundamentals alongside its chart patterns and sentiment from recent news. |
 
+## GitHub activity
+
+![Monthly contributions across the past twelve calendar months](assets/stats/monthly.svg)
+
+<p>
+  <img src="assets/stats/overview.svg" width="390" alt="Original public repositories, stars, pull requests, and issues">
+  <img src="assets/stats/streaks.svg" width="390" alt="Current and longest contribution streaks, active days, and lifetime contributions">
+</p>
+
+![Contribution totals by weekday over the last year](assets/stats/weekdays.svg)
+
+### Languages and commit activity
+
+<p>
+  <img src="assets/stats/languages.svg" width="390" alt="Top languages by share of code in public repositories">
+  <img src="assets/stats/repositories.svg" width="390" alt="Public repositories grouped by their primary language">
+</p>
+<p>
+  <img src="assets/stats/commits.svg" width="390" alt="Commits grouped by each repository’s primary language">
+  <img src="assets/stats/hours.svg" width="390" alt="Commit counts by time of day in India">
+</p>
+
+The commit cards count my default-branch commits in my original public repositories.
+
 [LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/) · [Email me](mailto:vipuldhankar17170277@gmail.com) · [All repositories](https://github.com/Vipul4765?tab=repositories)

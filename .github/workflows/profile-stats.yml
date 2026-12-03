@@ -1,0 +1,28 @@
+name: Refresh profile stats
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate public activity cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/profile_stats.py
+      - name: Publish updated cards
+        run: |
+          git add assets/stats
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile stats'
+            git push
+          fi
