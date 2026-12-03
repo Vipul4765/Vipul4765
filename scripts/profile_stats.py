@@ -15,7 +15,13 @@ API = "https://api.github.com"
 TODAY = datetime.now(timezone.utc).date()
 IST = timezone(timedelta(hours=5, minutes=30))
 OUT = Path(__file__).resolve().parents[1] / "assets" / "stats"
-INK, MUTED, MINT, GRID = "#fff5df", "#b6c6c8", "#a6dec7", "#30434b"
+INK, MUTED, GRID = "#faf5e9", "#b4c3d3", "#304055"
+AQUA, BLUE, VIOLET, PEACH = "#68ded0", "#82b9ff", "#bc9aff", "#ffac82"
+ACCENTS = (AQUA, BLUE, VIOLET, PEACH)
+LANGUAGE_COLORS = {
+    "Python": "#ffdb78", "C": "#85acff", "Roff": "#e8a1ca", "Makefile": "#96db9c",
+    "HTML": PEACH, "Unclassified": "#b0bfd0", "JavaScript": "#f7cb70", "TypeScript": AQUA,
+}
 
 
 def read(url):
@@ -101,12 +107,15 @@ def rect(x, y, width, height, fill, radius=0):
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{fill}"/>'
 
 
-def card(filename, title, subtitle, body, wide=False, height=220):
+def card(filename, title, subtitle, body, wide=False, height=220, accent=AQUA):
     width = 792 if wide else 390
     OUT.mkdir(parents=True, exist_ok=True)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
            f'viewBox="0 0 {width} {height}" role="img"><title>{escape(title)}</title>'
-           + rect(0, 0, width, height, "#101d24", 12)
+           + '<defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">'
+           + '<stop stop-color="#192a3d"/><stop offset="1" stop-color="#101922"/></linearGradient></defs>'
+           + rect(0, 0, width, height, "url(#bg)", 12)
+           + rect(22, 9, 36, 3, accent, 1.5)
            + label(22, 37, title, 24, bold=True)
            + label(22, 62, subtitle, 14, MUTED) + body + '</svg>\n')
     (OUT / (filename + ".svg")).write_text(svg, encoding="utf-8")
@@ -115,9 +124,11 @@ def card(filename, title, subtitle, body, wide=False, height=220):
 def metrics(filename, title, subtitle, values):
     body = ""
     for i, (name, value) in enumerate(values):
-        y = 99 + 32 * i
-        body += label(22, y, name) + label(368, y, f"{value:,}", 20, MINT, True, "end")
-    card(filename, title, subtitle, body)
+        x, y = 22 + (i % 2) * 178, 74 + (i // 2) * 67
+        body += rect(x, y, 168, 60, "#223247", 7)
+        body += label(x + 10, y + 28, f"{value:,}", 24, ACCENTS[i], True)
+        body += label(x + 10, y + 49, name, 13, INK)
+    card(filename, title, subtitle, body, accent=VIOLET if filename == "streaks" else BLUE)
 
 
 def ranking(filename, title, subtitle, counts, percent=False):
@@ -126,9 +137,10 @@ def ranking(filename, title, subtitle, counts, percent=False):
     for i, (name, count) in enumerate(sorted(counts.items(), key=lambda p: (-p[1], p[0]))[:4]):
         y = 92 + 33 * i
         number = f"{100 * count / total:.1f}%" if percent else f"{count:,}"
-        body += label(22, y, name) + label(368, y, number, 16, MINT, True, "end")
+        color = LANGUAGE_COLORS.get(name, AQUA)
+        body += label(22, y, name) + label(368, y, number, 16, color, True, "end")
         body += rect(22, y + 7, 346, 4, GRID, 2)
-        body += rect(22, y + 7, round(346 * count / max(counts.values()), 2), 4, MINT, 2)
+        body += rect(22, y + 7, round(346 * count / (total if percent else max(counts.values())), 2), 4, color, 2)
     card(filename, title, subtitle, body or label(22, 112, "No public activity in this period.", color=MUTED))
 
 
@@ -145,7 +157,8 @@ def monthly(history):
     for i, (month, count) in enumerate(months.items()):
         x = 26 + i * 62
         h = round(87 * count / max(1, max(months.values())))
-        body += rect(x, 180 - h, 40, max(1, h), MINT if i == 11 else "#68acaa", 3)
+        color = ACCENTS[(month.month - 1) // 3]
+        body += rect(x, 180 - h, 40, max(1, h), color, 3)
         body += label(x + 20, 173 - h, f"{count:,}", 14, INK, True, "middle")
         body += label(x + 20, 204, month.strftime("%b"), 14, MUTED, anchor="middle")
     card("monthly", "Contributions by month", f"GitHub contribution calendar  ·  through {TODAY:%d %b %Y}", body, True)
@@ -174,13 +187,13 @@ def main():
         return api("/search/issues", q=f"author:{USER} is:{kind} is:public", per_page=1)["total_count"]
 
     metrics("overview", "Public GitHub work", "Current totals", [
-        ("Original public repositories", len(repos)),
-        ("Stars on those repositories", sum(r["stargazers_count"] for r in repos)),
+        ("Original public repos", len(repos)),
+        ("Repository stars", sum(r["stargazers_count"] for r in repos)),
         ("Pull requests opened", authored("pr")), ("Issues opened", authored("issue"))])
     current, longest = streaks(history)
     metrics("streaks", "Contribution streaks", "GitHub contribution calendar", [
-        ("Current streak (days)", current), ("Longest streak (days)", longest),
-        ("Active days in the last year", sum(n > 0 for d, n in history.items() if d >= start)),
+        ("Current streak · days", current), ("Best streak · days", longest),
+        ("Active days · 365d", sum(n > 0 for d, n in history.items() if d >= start)),
         ("Lifetime contributions", sum(history.values()))])
     monthly(history)
     ranking("languages", "Code by language", "Share of bytes in original public repositories", languages, True)
@@ -197,10 +210,12 @@ def main():
         x = 32 + i * 107
         n = weekdays[i]
         h = round(87 * n / max(1, max(weekdays.values(), default=0)))
-        body += rect(x, 180 - h, 76, max(1, h), "#68acaa", 3)
-        body += label(x + 38, 173 - h, f"{n:,}", 15, INK, True, "middle")
+        color = PEACH if n == max(weekdays.values(), default=0) else VIOLET
+        body += rect(x + 36, 180 - h, 4, max(1, h), color, 2)
+        body += f'<circle cx="{x + 38}" cy="{180 - h}" r="5" fill="{color}"/>'
+        body += label(x + 38, 167 - h, f"{n:,}", 15, INK, True, "middle")
         body += label(x + 38, 204, name, 15, MUTED, anchor="middle")
-    card("weekdays", "Activity by weekday", "Contributions over the last 365 days", body, True)
+    card("weekdays", "Activity by weekday", "Contributions over the last 365 days", body, True, accent=VIOLET)
 
 
 if __name__ == "__main__":

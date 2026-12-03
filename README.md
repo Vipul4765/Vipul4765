@@ -2,11 +2,38 @@
 
 I build Python systems for the Indian stock market. My work starts with exchange data and follows it through candlestick detection, options backtesting, and order execution. One question I like working on is whether I can replay a trading day and explain exactly why a result changed.
 
-## What I’m building
+## Selected projects
 
-- **Intraday options backtesting.** I turn historical index options data into memory-mapped arrays so the simulator can replay a session without querying a database. Each cached result records which data, model, and engine versions produced it.
-- **Order execution.** I’m building a FastAPI service for placing, modifying, and cancelling options orders. An append-only order book keeps the history of each change.
-- **AI chess and video.** I built a chess arena where models play each other and explain their moves. You can replay a match with the commentary alongside the board. I’m also building a Python workflow for rendering Blender scenes with synchronized audio.
+**HyperEdge · Options backtesting**
+
+I built a simulator for intraday strategies on Indian index options. It replays historical sessions from memory-mapped price data. Each cached result carries the data, model, and engine versions, so I can trace a change in a backtest to the inputs that produced it.
+
+**OilTrace AI · Satellite imagery and vessel tracking**
+
+A dark patch in a radar image can be a clue to an oil slick. I built a tool that flags candidates in Sentinel-1 imagery, estimates where each patch may have drifted from, and ranks nearby vessel tracks for someone to investigate.
+
+**AI Chess Arena · Model evaluation through play**
+
+I wanted to watch two models face the same clock and see why each chose a move. The arena pairs opponents, records their moves and commentary, and lets spectators replay a match from the opening position.
+
+### More systems I’ve built
+
+| Project | What it does |
+| --- | --- |
+| **Unified Market Data Gateway** | Gives applications one way to subscribe to quotes from Zerodha, FYERS, and Upstox. |
+| **Market Ingest** | Turns incoming price ticks into one-minute open, high, low, and close candles and publishes them for downstream services. |
+| **AI Trading Bridge** | Brings market candles and strategy rules into an AI-assisted trading session, then checks proposed actions before execution. |
+| **Algoverve Nova** | Simulates options orders in paper trading and records fills, risk checks, and profit-and-loss snapshots for later review. |
+| **Trade Order Engine** | Handles placing, modifying, and cancelling orders. Each change appends a record so the order history can be reconstructed. |
+| **Execution Fabric** | Routes strategy orders to execution workers. Its load tests check what happens to pending orders when a worker restarts. |
+| **Trade Events Service** | Builds strategy views from trading events so a user can open a trading day and inspect the run. |
+| **Algoverve Core** | Connects strategy creation, payoff analysis, trading journals, and marketplace subscriptions through backend APIs. |
+| **Admin Panel Backend** | Gives operators one API for looking up users, reviewing strategies and billing, and checking service health. |
+| **Payments, invoices, and email** | Connects Razorpay payment events to PDF invoice generation in Typst and delivers invoices through a retryable email queue. |
+| **Blender video pipeline** | Renders a scene as an image sequence, syncs it with a soundtrack, and exports a preview or an editing master. |
+| **Cave-diving video generator** | Combines scripted narration, generated scenery, and timed audio into a vertical film about the Bushman’s Hole dive. |
+
+I’m happy to walk through any of these projects, from a backtest replay to the way a chess match is scored. [Message me on LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/)
 
 ## Explore the code
 
