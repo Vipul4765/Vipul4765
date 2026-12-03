@@ -1,104 +1,19 @@
-### 👋 Hi there, I'm Vipul Kumar
+# ![Vipul Kumar · Backend engineer · Market data and trading systems](assets/profile-banner.png)
 
----
+I build Python systems for the Indian stock market. My work starts with exchange data and follows it through candlestick detection, options backtesting, and order execution. One question I like working on is whether I can replay a trading day and explain exactly why a result changed.
 
-#### 💻 About Me
+## What I’m building
 
-I’m a performance-driven **AI Engineer, Python Developer, and Data Engineer**, passionate about using data, algorithms, and real-time systems to power **intelligent financial decision-making**.
+- **Intraday options backtesting.** I turn historical index options data into memory-mapped arrays so the simulator can replay a session without querying a database. Each cached result records which data, model, and engine versions produced it.
+- **Order execution.** I’m building a FastAPI service for placing, modifying, and cancelling options orders. An append-only order book keeps the history of each change.
+- **AI chess and video.** I built a chess arena where models play each other and explain their moves. You can replay a match with the commentary alongside the board. I’m also building a Python workflow for rendering Blender scenes with synchronized audio.
 
-My mission: To build **AI-powered stock intelligence systems** that simplify complex market decisions for everyone — from retail traders to fintech platforms.
+## Explore the code
 
----
+| Project | What you can do with it |
+| --- | --- |
+| [QuantCrush](https://github.com/Vipul4765/QuantCrush) | Query the latest candlestick patterns across NSE stocks or look up earlier matches by symbol. |
+| [CandleSage](https://github.com/Vipul4765/CandleSage) | Follow a daily NSE price file from raw equity records to pattern flags you can search in PostgreSQL. |
+| [LensOfFinance AI](https://github.com/Vipul4765/LensOfFinance-AI) | Look up a company’s fundamentals alongside its chart patterns and sentiment from recent news. |
 
-### 🧠 Core Specialties
-
-- 🤖 **AI & Machine Learning**: predictive modeling, decision engines, pattern recognition, NLP, sentiment analysis
-- 📈 **Stock Market Intelligence**: OHLC processing, TA-Lib, candlestick pattern detection, backtesting strategies
-- ⚙️ **Backend Engineering**: Scalable APIs with FastAPI, PostgreSQL, MongoDB, ClickHouse
-- 📊 **Data Engineering**: Real-time ingestion pipelines, data cleaning, feature extraction, parallel processing
-- 🧩 **Agent-Based Systems**: Currently designing smart stock advisors that act like mini AI agents — memory, learning loop, feedback-aware
-
----
-
-#### 🧰 Tech Stack
-
-- **Languages**: `Python`, `SQL`, `Bash`
-- **Frameworks**: `FastAPI`, `Flask`, `Streamlit`, `scikit-learn`
-- **ML/NLP Tools**: `scikit-learn`, `XGBoost`, `TA-Lib`, `TextBlob`, `transformers`, `NumPy`, `Pandas`
-- **Databases**: `PostgreSQL`, `MongoDB`, `ClickHouse`
-- **Deployment & Tools**: `Docker`, `Heroku`, `Railway`, `Render`, `GitHub Actions`, `SQLAlchemy`, `Pydantic`, `Annoy`
-
----
-
-### 🚀 Highlight Projects
-
-- 🔍 **[QuantCrush](https://github.com/Vipul4765/QuantCrush)**  
-  ⤷ Real-time data pipeline that downloads, cleans, and detects single-candle patterns using TA-Lib  
-  ⤷ Integrated with PostgreSQL using **bitwise pattern encoding** for lightning-fast multi-parameter filters
-
-- 📊 **[LensOfFinance-AI](https://github.com/Vipul4765/LensOfFinance-AI)**  
-  ⤷ FastAPI backend that offers `/company/{symbol}` endpoint with **AI-powered insights**  
-  ⤷ Combines news sentiment, company fundamentals, technical charts — all in one API call  
-  ⤷ Built for real-time performance & future voice/agent integration
-
-- 🧠 **StockSense AI — Intelligent Trade Advisor** *(in development)*  
-  ⤷ Accepts user trade history + OHLC + sentiment → returns **Buy/Sell/Hold** decisions  
-  ⤷ Rule-based engine now, with plans to add **ML-based strategy learning** and **LLM-powered explainability**
-
-- 🎙️ **Voice-Based Stock Assistant** *(experimental)*  
-  ⤷ Ask “Where to invest this week?” and receive personalized AI suggestions  
-  ⤷ Uses pattern signals + sentiment + predictive rules in plain English
-
----
-
----
-
-### 📈 GitHub & Open-Source Stats
-
-<div align="center">
-  <!-- Total contributions -->
-  <img src="https://github-readme-stats.vercel.app/api?username=Vipul4765&show_icons=true&theme=radical" height="180px"/>
-
-  <!-- Top languages -->
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Vipul4765&layout=compact&theme=radical" height="180px"/>
-
-  <!-- Streak stats -->
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Vipul4765&theme=radical" height="180px"/>
-
-  <!-- Detailed activity -->
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Vipul4765&theme=radical" height="180px"/>
-
-  <!-- Commits per repo -->
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Vipul4765&theme=radical" height="180px"/>
-
-  <!-- Most used languages -->
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Vipul4765&theme=radical" height="180px"/>
-
-  <!-- Activity by time -->
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Vipul4765&theme=radical&utcOffset=+5.5" height="180px"/>
-</div>
-
-
-### 🤖 ML & AI Project Themes
-
-- ✅ Pattern-based market classification
-- ✅ Rule engine → ML → LLM reasoning evolution
-- ✅ Agent memory: storing user trades & learning
-- ✅ Sentiment-integrated signal forecasting
-- ✅ OHLC-to-decision model (stock trade brain)
-
----
-
-### 📫 Let’s Connect
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/)
-- 🌐 Personal Website: *(coming soon)*  
-- 📧 Email: `vipuldhankar17170277@gmail.com`
-
----
-
-> “I’m not just building stock tools — I’m designing **autonomous financial agents** that analyze, learn, and help users act smartly in real-time.”
-
----
-
-#### 🦾 *Open to remote roles in AI, backend, or fintech innovation labs. Let's build something that matters.*
+[LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/) · [Email me](mailto:vipuldhankar17170277@gmail.com) · [All repositories](https://github.com/Vipul4765?tab=repositories)
