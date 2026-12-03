@@ -1,16 +1,20 @@
 # ![Vipul Kumar · Backend engineer · Market data and trading systems](assets/profile-banner.png)
 
-I build Python systems for the Indian stock market. Most of my projects start with the same question. **If I replay yesterday’s session, can I explain every price, fill, and decision?**
+I build and run **Algoverve’s live options execution engine** and the streaming gateways that carry trading updates to the browser. My trading systems work spans **NSE, BSE, MCX, and Delta Exchange India**.
 
-[Trading systems](#from-market-tick-to-trade-replay) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
+[Live execution](#live-trading-systems) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
 
-## From market tick to trade replay
+## Live trading systems
 
-![Four parts of my trading work: quotes from broker feeds, one-minute candles, simulated fills, and a replay of strategy history.](assets/projects/trading.png)
+![Markets I work with include NSE index options, BSE SENSEX, MCX commodities, and Delta crypto perpetuals. The live order lifecycle runs from contract selection through broker orders and fills to position updates.](assets/projects/trading.png)
 
-The **Unified Market Data Gateway** gives me one way to request quotes across three brokers. **Market Ingest** turns ticks into minute candles. With **Nova** I can study simulated fills and risk checks, and with **Trade Events** I can open a trading day and inspect a strategy’s history.
+**From strategy to broker order.** I built the engine that schedules multi-leg options strategies, selects contracts, sends orders to the broker, and watches open positions against their exit rules. An order acknowledgement and a fill are different events. If a broker response is ambiguous, my reconciliation work checks the broker’s order book before deciding what the engine can safely do next.
 
-For historical experiments, I built **HyperEdge**. Say I rerun an options strategy after correcting a day of price data. The old result is still in the cache. HyperEdge includes the dataset, model, and engine versions in every cache key, so the corrected data gets a fresh run.
+**When the connection drops.** A trader’s browser can go offline while an order is filling. I built two generations of the streaming gateway. On reconnect, it replays missed updates and filters duplicates so the trader can see what happened while the screen was disconnected.
+
+**Across exchanges.** My work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, commodity contracts such as gold and crude oil on MCX, and BTC and ETH perpetuals on Delta Exchange India. A lot, a price tick, and a trading session mean different things across these markets. My backend work includes contract selection, exchange calendars, and instrument-specific margin calculations. [Explore Algoverve](https://algoverve.com/)
+
+**Research and paper trading.** I built **HyperEdge** to replay historical Indian index-options sessions. If I correct a day of price data, its versioned cache forces a fresh backtest. **Nova’s paper engine** lets me inspect simulated fills, risk checks, and profit-and-loss snapshots.
 
 ## OilTrace AI and Chess Arena
 
@@ -29,13 +33,13 @@ For historical experiments, I built **HyperEdge**. Say I rerun an options strate
 | Project | What it does |
 | --- | --- |
 | **Unified Market Data Gateway** | Gives applications one way to subscribe to quotes from Zerodha, FYERS, and Upstox. |
-| **Market Ingest** | Turns incoming price ticks into one-minute open, high, low, and close candles and publishes them for downstream services. |
+| **Market Ingest** | I contributed to price processing and session timing in the team’s service that turns broker ticks into one-minute candles. |
 | **AI Trading Bridge** | Brings market candles and strategy rules into an AI-assisted trading session, then checks proposed actions before execution. |
 | **Algoverve Nova** | Simulates options orders in paper trading and records fills, risk checks, and profit-and-loss snapshots for later review. |
 | **Trade Order Engine** | Handles placing, modifying, and cancelling orders. Each change appends a record so the order history can be reconstructed. |
 | **Execution Fabric** | Routes strategy orders to execution workers. Its load tests check what happens to pending orders when a worker restarts. |
 | **Trade Events Service** | Builds strategy views from trading events so a user can open a trading day and inspect the run. |
-| **Algoverve Core** | Connects strategy creation, payoff analysis, trading journals, and marketplace subscriptions through backend APIs. |
+| **Algoverve Core** | I contributed strategy lifecycle, risk, payoff, and journal APIs to the trading platform. |
 | **Admin Panel Backend** | Gives operators one API for looking up users, reviewing strategies and billing, and checking service health. |
 | **Payments, invoices, and email** | Connects Razorpay payment events to PDF invoice generation in Typst and delivers invoices through a retryable email queue. |
 | **Blender video pipeline** | Renders a scene as an image sequence, syncs it with a soundtrack, and exports a preview or an editing master. |
