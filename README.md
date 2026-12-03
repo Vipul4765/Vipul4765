@@ -2,7 +2,7 @@
 
 I’m a backend engineer. At **AlgoVerve**, I built the live options execution engine and two generations of the streaming gateway. My work spans **NSE, BSE, MCX, and Delta Exchange India**.
 
-[AlgoVerve](#algoverve) · [OilTrace & Chess Arena](#oiltrace-ai-and-chess-arena) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
+[Portfolio](https://vipul4765.github.io/) · [AlgoVerve](#algoverve) · [Project gallery](#project-gallery) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
 
 <a name="live-trading-systems"></a>
 
@@ -10,24 +10,35 @@ I’m a backend engineer. At **AlgoVerve**, I built the live options execution e
 
 [![AlgoVerve live execution and streaming across NSE, BSE, MCX, and Delta Exchange India](assets/projects/trading.png)](https://algoverve.com/)
 
-**Live order execution.** When a multi-leg strategy triggers, my engine selects the contracts, sends orders through the broker, and tracks each leg against its exit rules. If the broker accepts an order but its reply goes missing, reconciliation checks the broker’s order book before the engine decides whether to retry.
+**An order can fill before the broker’s reply arrives.** My engine schedules multi-leg strategies, selects contracts, and sends orders. When a reply goes missing, it checks the broker’s order book before deciding whether to retry. That decision matters when a second order would double a position.
 
-**Streaming through a disconnect.** An order can fill while a trader’s browser is offline. I built the gateway that replays missed updates on reconnect and filters duplicates, so the trader can see the position that filled while they were away.
+**A browser can disconnect while that order fills.** I built the streaming gateway that replays missed updates on reconnect and filters duplicates. The trader can reopen the screen and see what happened to each leg. [Explore AlgoVerve](https://algoverve.com/)
 
-**Four markets.** My exchange work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, gold and crude oil on MCX, and BTC and ETH perpetuals on Delta Exchange India. Contract selection, session timing, and margin calculations account for the instrument being traded. [Visit AlgoVerve](https://algoverve.com/)
+<details>
+<summary><strong>Exchange coverage, backtesting, and paper trading</strong></summary>
 
-**Research and paper trading.** I built **HyperEdge** to replay historical Indian index-options sessions. If I correct a day of price data, its versioned cache forces a fresh backtest. **Nova’s paper engine** lets me inspect simulated fills, risk checks, and profit-and-loss snapshots.
+My exchange work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, gold and crude oil on MCX, and BTC and ETH perpetuals on Delta Exchange India. The instrument determines the contract size, session timing, and margin calculation.
 
-## OilTrace AI and Chess Arena
+I built **HyperEdge** to replay historical Indian index-options sessions. Correcting a day of price data produces a new cache key and a fresh backtest. **Nova’s paper engine** lets me inspect simulated fills, risk checks, and profit-and-loss snapshots.
+
+</details>
+
+<a name="oiltrace-ai-and-chess-arena"></a>
+
+## Project gallery
 
 <p>
-  <img src="assets/projects/oiltrace.png" width="390" alt="Vessel-position reports off Louisiana on December 31, 2024. Dense tracks follow the coast and converge at ports.">
-  <img src="assets/projects/arena.png" width="390" alt="A saved Chess Arena game after White played 32. Qxe7 checkmate.">
+  <a href="https://github.com/Vipul4765/oiltrace-ai"><img src="assets/projects/oiltrace.png" width="380" alt="OilTrace AI. A map of vessel traffic off Louisiana, based on archived position reports. Open the public repository."></a>
+  <a href="assets/projects/arena-replay.gif"><img src="assets/projects/arena.png" width="380" alt="AI Chess Arena. White delivers checkmate on move 32. Open the animated move sequence."></a>
 </p>
 
-**OilTrace AI.** This map plots a day of archived ship-position reports off Louisiana. Gold marks the areas with the most reports. When a Sentinel-1 radar scene shows a possible slick, OilTrace estimates where it drifted from and ranks vessel tracks for investigation. The image shows the traffic data used for that comparison.
+**OilTrace AI · A day of vessel traffic.** The gold routes on the map trace the busiest stretches off Louisiana on December 31, 2024. To investigate a possible slick in a Sentinel-1 radar image, OilTrace estimates its earlier position and looks for vessel tracks nearby. [Explore the source](https://github.com/Vipul4765/oiltrace-ai)
 
-**AI Chess Arena.** In one saved game, White’s queen traveled from g7 to e7 and delivered mate on move 32. The arena stores the board position and the model’s commentary at each move, so I can rewind to the position before the capture and see what each side played.
+**AI Chess Arena · The moves before mate.** White checks with a rook on b7. The black king retreats to e8. Three plies later, White’s queen captures on e7 and ends the game. I reconstructed the sequence from the board positions my arena saved during the match. [Watch the final seven plies](assets/projects/arena-replay.gif)
+
+**Blender · A dive compass in motion.** I built a Python workflow that takes a Blender scene through frame rendering, audio sync, and export. This two-second shot follows the needle as it settles. The strip shows the first, middle, and last frames. [Play the original clip with sound](https://raw.githubusercontent.com/Vipul4765/Vipul4765/main/assets/projects/dive-compass.mp4)
+
+[![Three frames from my Blender render showing a dive compass needle rotating into place. Play the two-second film.](assets/projects/dive-compass.jpg)](https://raw.githubusercontent.com/Vipul4765/Vipul4765/main/assets/projects/dive-compass.mp4)
 
 <details>
 <summary><strong>Browse 12 trading, backend, and video projects</strong></summary>
@@ -38,7 +49,7 @@ I’m a backend engineer. At **AlgoVerve**, I built the live options execution e
 | **Market Ingest** | I contributed to price processing and session timing in the team’s service that turns broker ticks into one-minute candles. |
 | **AI Trading Bridge** | Brings market candles and strategy rules into an AI-assisted trading session, then checks proposed actions before execution. |
 | **Algoverve Nova** | Simulates options orders in paper trading and records fills, risk checks, and profit-and-loss snapshots for later review. |
-| **Trade Order Engine** | Handles placing, modifying, and cancelling orders. Each change appends a record so the order history can be reconstructed. |
+| [**Trade Order Engine**](https://github.com/Vipul4765/trade_order_engine) | Handles placing, modifying, and cancelling orders. Each change appends a record so the order history can be reconstructed. |
 | **Execution Fabric** | Routes strategy orders to execution workers. Its load tests check what happens to pending orders when a worker restarts. |
 | **Trade Events Service** | Builds strategy views from trading events so a user can open a trading day and inspect the run. |
 | **Algoverve Core** | I contributed strategy lifecycle, risk, payoff, and journal APIs to the trading platform. |
@@ -49,15 +60,13 @@ I’m a backend engineer. At **AlgoVerve**, I built the live options execution e
 
 </details>
 
-If you’d like a walkthrough of a local project, [message me on LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/).
-
 ## Explore the code
 
-| Project | What you can do with it |
+| If you’re interested in… | Start here |
 | --- | --- |
-| [QuantCrush](https://github.com/Vipul4765/QuantCrush) | Query the latest candlestick patterns across NSE stocks or look up earlier matches by symbol. |
-| [CandleSage](https://github.com/Vipul4765/CandleSage) | Follow a daily NSE price file from raw equity records to pattern flags you can search in PostgreSQL. |
-| [LensOfFinance AI](https://github.com/Vipul4765/LensOfFinance-AI) | Look up a company’s fundamentals alongside its chart patterns and sentiment from recent news. |
+| **Order handling** | [Trade Order Engine](https://github.com/Vipul4765/trade_order_engine) validates place, modify, and cancel requests and records each change in an append-only order book. |
+| **Candlestick search** | [QuantCrush](https://github.com/Vipul4765/QuantCrush) exposes the latest NSE pattern matches through its API. [CandleSage](https://github.com/Vipul4765/CandleSage) shows how daily exchange files become searchable pattern flags. |
+| **Company research** | [LensOfFinance AI](https://github.com/Vipul4765/LensOfFinance-AI) brings news sentiment, chart patterns, and fundamentals together for a company lookup. |
 
 ## GitHub activity
 
@@ -83,4 +92,6 @@ If you’d like a walkthrough of a local project, [message me on LinkedIn](https
 
 The commit cards count my default-branch commits in my original public repositories.
 
-[LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/) · [Email me](mailto:vipuldhankar17170277@gmail.com) · [All repositories](https://github.com/Vipul4765?tab=repositories)
+For a walkthrough of the execution engine or streaming gateway, [connect on LinkedIn](https://www.linkedin.com/in/vipul-kumar-5861221b9/).
+
+[Portfolio](https://vipul4765.github.io/) · [Email me](mailto:vipuldhankar17170277@gmail.com) · [All repositories](https://github.com/Vipul4765?tab=repositories)
