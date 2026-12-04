@@ -2,7 +2,7 @@
 
 I’m a backend engineer. At **AlgoVerve**, I built the live options execution engine and two generations of the streaming gateway. My work spans **NSE, BSE, MCX, and Delta Exchange India**.
 
-[Portfolio](https://vipul4765.github.io/) · [AlgoVerve](#algoverve) · [Project gallery](#project-gallery) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
+[Portfolio](https://vipul4765.github.io/) · [AlgoVerve](#algoverve) · [Engineering results](#engineering-results) · [Project gallery](#project-gallery) · [Public code](#explore-the-code) · [GitHub activity](#github-activity)
 
 <a name="live-trading-systems"></a>
 
@@ -22,6 +22,21 @@ My exchange work covers NIFTY and BANKNIFTY on NSE, SENSEX on BSE, gold and crud
 I built **HyperEdge** to replay historical Indian index-options sessions. Correcting a day of price data produces a new cache key and a fresh backtest. **Nova’s paper engine** lets me inspect simulated fills, risk checks, and profit-and-loss snapshots.
 
 </details>
+
+## Engineering results
+
+**Live market data · ~1,800 instruments.** I contributed price processing and exchange-session timing to a team service that maintains a live broker feed for roughly 1,800 instruments. [My role on the platform](https://vipul4765.github.io/)
+
+**Execution under load.** In two simulated options-strategy runs, the engine processed both entries and exits. At the higher load, it recorded **9,792 completions per second**, while the slowest 1% of entries took about **3.1 seconds or longer** to become visible to the core service.
+
+| Shards | Offered legs/s | Completed legs/s | Entry latency (p99) |
+| ---: | ---: | ---: | ---: |
+| 16 | 5,220 | 4,943 | 506 ms |
+| 24 | 10,442 | 9,792 | 3,092 ms |
+
+Both runs used a 56-logical-CPU Xeon host, a 30-second warm-up, and a 90-second measurement window. The rate counts simulated entry and exit events observed by the core service. Later completions are excluded from the rate. After the queues drained, the checker found zero lost entries, lost exits, or duplicate core events in either run. PostgreSQL was disabled, and the larger run also used different Redis settings.
+
+**Backtest correctness · 745 historical comparisons.** I checked HyperEdge indicator values against independent calculations on one sampled session for each of five Indian indices. The wider formula suite covered **156 indicator variants**, including **63** with TA-Lib reference values.
 
 <a name="oiltrace-ai-and-chess-arena"></a>
 
